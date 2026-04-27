@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import "./App.css";
 
@@ -112,7 +111,13 @@ function App() {
           <div
             className="card"
             key={item["#IMDB_ID"]}
-            onClick={() => buscarDetalhes(item["#IMDB_ID"])}
+             onClick={() =>
+              setDetalhes({
+                name: item["#TITLE"],
+                image: item["#IMG_POSTER"],
+                description: item["#AKA"]
+              })
+            }
           >
             <img
               src={item["#IMG_POSTER"] || "https://via.placeholder.com/160x220?text=Sem+Poster"}
